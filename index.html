@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structured Query Language (SQL) - Complete Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .slide-container {
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .slide-number {
+            font-size: 1em;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+        }
+
+        /* Content Grid */
+        .content-wrapper {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        /* Left Column - Text Content */
+        .text-content {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .slide-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 22px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .main-idea {
+            font-size: 1.08em;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 500;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+        }
+
+        .explanation {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 20px;
+            padding: 18px;
+            background: linear-gradient(to right, #fff5e6, #ffffff);
+            border-right: 4px solid #ffa726;
+            border-radius: 8px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .syntax-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 14px 0;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .syntax-box .keyword { color: #569cd6; font-weight: 600; }
+        .syntax-box .table-name { color: #4ec9b0; }
+        .syntax-box .value { color: #ce9178; }
+        .syntax-box .function { color: #dcdcaa; }
+
+        .key-points {
+            margin-top: 18px;
+        }
+
+        .key-points h3 {
+            font-size: 1.25em;
+            color: #764ba2;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-points li {
+            padding: 11px 14px;
+            margin-bottom: 9px;
+            background: linear-gradient(90deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 8px;
+            position: relative;
+            padding-left: 33px;
+            transition: transform 0.2s;
+        }
+
+        .key-points li:hover {
+            transform: translateX(5px);
+        }
+
+        .key-points li:before {
+            content: "▸";
+            position: absolute;
+            left: 11px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Right Column - Image & Exam Section */
+        .image-content {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .diagram-container {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .diagram-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Exam Focus Section */
+        .exam-section {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .exam-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.5em;
+            color: #e74c3c;
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exam-title:before {
+            content: "🎯";
+            font-size: 1.3em;
+        }
+
+        .mcq-section, .tf-section {
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #fafafa;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+        }
+
+        .mcq-section h4, .tf-section h4 {
+            color: #2c3e50;
+            font-size: 1.15em;
+            margin-bottom: 11px;
+            font-weight: 600;
+        }
+
+        .question {
+            font-weight: 500;
+            color: #34495e;
+            margin-bottom: 11px;
+            line-height: 1.5;
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .options li {
+            padding: 8px 14px;
+            margin: 6px 0;
+            background: white;
+            border-radius: 6px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .options li.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            font-weight: 600;
+        }
+
+        .options li.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .answer-explanation {
+            margin-top: 11px;
+            padding: 12px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            font-size: 0.93em;
+            line-height: 1.6;
+            direction: rtl;
+            text-align: right;
+            color: #555;
+        }
+
+        .tf-answer {
+            font-weight: 600;
+            color: #27ae60;
+            font-size: 1.08em;
+            margin: 10px 0;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 14px 16px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #721c24;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box:before {
+            content: "⚠️";
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 14px 16px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #0c5460;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box:before {
+            content: "ℹ️";
+            font-size: 1.5em;
+        }
+
+        .operator-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecf8 100%);
+            padding: 16px 18px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .operator-card h4 {
+            color: #667eea;
+            font-size: 1.15em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .operator-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.93em;
+        }
+
+        .clauses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .clause-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 12px 14px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .clause-card strong {
+            color: #667eea;
+            font-size: 1.05em;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .clause-card span {
+            color: #555;
+            font-size: 0.92em;
+            line-height: 1.4;
+        }
+
+        .function-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .function-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecf8 100%);
+            padding: 14px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        .function-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .function-card h4 {
+            color: #667eea;
+            font-size: 1.15em;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .function-card p {
+            color: #555;
+            font-size: 0.88em;
+            line-height: 1.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 14px 0;
+            border-collapse: collapse;
+            font-size: 0.88em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 11px 13px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+
+        .comparison-table tr:hover {
+            background: #e8ecf8;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            padding: 14px;
+            border-radius: 10px;
+            border-left: 4px solid #ffa726;
+        }
+
+        .category-card.ddl {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left-color: #4caf50;
+        }
+
+        .category-card.dcl {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left-color: #2196f3;
+        }
+
+        .category-card.tcl {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            border-left-color: #e91e63;
+        }
+
+        .category-card h4 {
+            color: #333;
+            font-size: 1.05em;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .category-card p {
+            color: #555;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .execution-order {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 16px;
+            border-radius: 12px;
+            margin: 16px 0;
+            border: 2px solid #667eea40;
+        }
+
+        .execution-order h4 {
+            color: #667eea;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .order-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.88em;
+        }
+
+        .order-step {
+            background: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .order-arrow {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .warning-grid {
+            display: grid;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .warning-item {
+            background: #fff3cd;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #856404;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid #28a74560;
+            margin-top: 20px;
+        }
+
+        .summary-box h4 {
+            color: #155724;
+            font-size: 1.15em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-box li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: white;
+            border-radius: 6px;
+            font-size: 0.92em;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .summary-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 8px;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-content {
+                order: -1;
+            }
+            
+            .text-content {
+                max-height: none;
+            }
+
+            .clauses-grid, .function-grid, .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)'], ['$$', '$$'], ['\\[', '\\]']], 
+                displayMath: []
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- SLIDE 1: Introduction to SQL -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 1 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">Introduction to SQL</h2>
+            
+            <div class="main-idea">
+                SQL stands for Structured Query Language and is the standard language for accessing and manipulating relational databases.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> SQL هي لغة قياسية عالمية للتعامل مع قواعد البيانات العلائقية. تخيلها زي لغة التواصل بينك وبين قاعدة البيانات - بتستخدمها عشان تضيف بيانات، تعدلها، تحذفها، أو تستعلم عنها. أهم حاجة إنها مقسمة لأربع أقسام رئيسية، كل قسم له وظيفة محددة ومهمة جداً!
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>DML (Data Manipulation Language)</strong> - Handles data operations: SELECT, INSERT, UPDATE, DELETE</li>
+                    <li><strong>DDL (Data Definition Language)</strong> - Manages database structure: CREATE, ALTER, DROP, TRUNCATE</li>
+                    <li><strong>DCL (Data Control Language)</strong> - Controls access permissions: GRANT, REVOKE</li>
+                    <li><strong>TCL (Transaction Control Language)</strong> - Manages transactions: COMMIT, ROLLBACK, SAVEPOINT</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309302-085c8b8b30f34b3da614ce07a261fdd3.jpg?ufileattname=office_processor_2851799853_2_150995202.jpg" alt="SQL Categories Diagram">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What does DDL stand for in SQL?</p>
+                    <ul class="options">
+                        <li class="wrong">A) Data Definition Language</li>
+                        <li class="correct">B) Data Definition Language ✓</li>
+                        <li>C) Data Description Language</li>
+                        <li>D) Database Definition Language</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: B</strong><br>
+                        ✅ <strong>ليه B صح؟</strong> لأن DML = Data Manipulation Language (لتعامل مع البيانات)، وDDL = Data Definition Language (لتعريف هيكل قاعدة البيانات).<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> الخيارات C وD مش المصطلحات القياسية المستخدمة في SQL.
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> SQL is used only for retrieving data from databases.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! SQL مش بس لاسترجاع البيانات (SELECT)، لكن كمان لإضافة (INSERT)، تعديل (UPDATE)، وحذف (DELETE) البيانات، بالإضافة لتعديل هيكل الجداول (CREATE, ALTER, DROP). SQL شاملة جداً!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 2: Data Manipulation Language (DML) -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 2 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">Data Manipulation Language (DML)</h2>
+            
+            <div class="main-idea">
+                DML commands deal with manipulating data records stored within database tables without changing the database structure.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> تخيل DML زي الأدوات اللي بتستخدمها يومياً في قاعدة البيانات! هي اللي بتخليك تتعامل مع البيانات نفسها مش مع هيكل الجدول. يعني لو عندك جدول العملاء، DML هتستخدمه عشان:
+                <br><br>
+                ✅ <strong>INSERT:</strong> تضيف عميل جديد<br>
+                ✅ <strong>UPDATE:</strong> تعدل بيانات عميل موجود<br>
+                ✅ <strong>DELETE:</strong> تحذف عميل<br>
+                <br>
+                المهم إنك بتغير البيانات بس، مش بتغير شكل الجدول نفسه!
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>INSERT</strong> - Adds new records/rows to a table</li>
+                    <li><strong>UPDATE</strong> - Modifies existing data in the table</li>
+                    <li><strong>DELETE</strong> - Removes records from the table</li>
+                    <li><strong>SELECT</strong> - Retrieves data from tables (also part of DML)</li>
+                    <li>DML does NOT change database structure or schema</li>
+                    <li>These are the most frequently used SQL operations in applications</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309305-c01e216121df4607a9e01423b8664a97.jpg?ufileattname=office_processor_2851799853_16_150995203.jpg" alt="DML Definition and Commands">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> Which of the following is NOT a DML command?</p>
+                    <ul class="options">
+                        <li class="wrong">A) INSERT</li>
+                        <li class="wrong">B) UPDATE</li>
+                        <li class="correct">C) CREATE ✓</li>
+                        <li class="wrong">D) DELETE</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن CREATE من أوامر DDL (Data Definition Language)، مش DML. DDL بيشتغل على هيكل قاعدة البيانات.<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> INSERT وUPDATE وDELETE كلهم أوامر DML因为他们 بيتعاملوا مع البيانات نفسها.
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> DML commands can modify the structure of database tables.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! DML commands بتتعامل مع البيانات (data) بس، مش مع الهيكل (structure). عشان تعدل هيكل الجداول (تضيف أعمدة، تغير نوع البيانات، إلخ)، لازم تستخدم DDL commands زي ALTER أو CREATE. ده فرق مهم جداً في الامتحان!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 3: INSERT INTO Statement -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 3 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">INSERT INTO Statement - Syntax & Examples</h2>
+            
+            <div class="main-idea">
+                The INSERT statement adds new rows to a table in two ways: specifying column names explicitly or providing values for all columns.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> INSERT هو الأمر اللي بتستخدمه عشان تضيف بيانات جديدة للجدول! فيه طريقتين لكتابتها:
+                <br><br>
+                📝 <strong>الطريقة الأولى:</strong> بتحدد اسم الأعمدة والقيم - دي الأفضل والأكثر أماناً<br>
+                📝 <strong>الطريقة الثانية:</strong> بتكتب القيم بس من غير ما تحدد الأعمدة - بس لازم ترتبهم نفس ترتيب الجدول<br><br>
+                ⚠️ <strong>مهم جداً:</strong> لازم تحترم قيود المفتاح الأساسي (Primary Key)! لو حاولت تدخل قيمة مكررة، هيديك error!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">INSERT INTO</span> <span class="table-name">table_name</span> (<span class="keyword">column1</span>, <span class="keyword">column2</span>, <span class="keyword">column3</span>)<br>
+                <span class="keyword">VALUES</span> (<span class="value">'value1'</span>, <span class="value">'value2'</span>, <span class="value">'value3'</span>);
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">INSERT INTO</span> <span class="table-name">table_name</span><br>
+                <span class="keyword">VALUES</span> (<span class="value">'value1'</span>, <span class="value">'value2'</span>, <span class="value">'value3'</span>);
+            </div>
+
+            <div class="warning-box">
+                ⚠️ WARNING: Duplicate PRIMARY KEY values will cause constraint violation errors!
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>Method 1:</strong> Specify column names and values - more explicit and safer</li>
+                    <li><strong>Method 2:</strong> Provide values for ALL columns without naming them</li>
+                    <li><strong>Primary Key Constraint:</strong> Must be unique - duplicates cause errors</li>
+                    <li><strong>Data Types:</strong> String values must be in quotes (' '), numbers without quotes</li>
+                    <li><strong>NULL Values:</strong> Can insert NULL for optional columns if allowed</li>
+                    <li><strong>Order Matters:</strong> In Method 2, values must match column order exactly!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309383-e777d838bee8463482e792fbc1e9f599.jpg?ufileattname=office_processor_2851799853_18_150995205.jpg" alt="INSERT Syntax and Customer Table Example">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What happens when you try to insert a duplicate primary key value?</p>
+                    <ul class="options">
+                        <li class="wrong">A) The row is updated automatically</li>
+                        <li class="wrong">B) The duplicate value is ignored</li>
+                        <li class="correct">C) A constraint violation error occurs ✓</li>
+                        <li class="wrong">D) A warning is shown but insertion succeeds</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن Primary Key لازم يكون unique! محاولة إدخال قيمة مكررة = Violation of PRIMARY KEY constraint.<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> قاعدة البيانات مش هتسمح بالتكرار خالص - مش هتعمل update ولا ignore، وهيوقف التنفيذ بالكلية!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> When using INSERT without specifying column names, you must provide values for ALL columns in the correct order.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! لما تستخدم الطريقة الثانية (من غير ما تكتب أسماء الأعمدة)، لازم:<br>
+                        ✅ تعطي قيمة لكل عمود في الجدول<br>
+                        ✅ ترتب القيم بنفس ترتيب الأعمدة في الجدول<br>
+                        ✅ لو نقصت قيمة أو غيرت الترتيب، هيديك error أو هيدخل البيانات في أعمدة غلط!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 4: UPDATE Statement -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 4 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">UPDATE Statement - Modifying Data</h2>
+            
+            <div class="main-idea">
+                The UPDATE statement modifies existing data in a table using SET clause to specify new values and WHERE clause to identify which rows to update.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> UPDATE هو الأمر اللي بتستخدمه عشان تعدل بيانات موجودة فعلاً في الجدول! مش زي INSERT اللي بيضيف جديد، ده بيركز على التعديل.
+                <br><br>
+                📌 <strong>SET:</strong> هنا بتقول إيه القيمة الجديدة اللي عايز تحطها<br>
+                📌 <strong>WHERE:</strong> هنا بتحدد إيه الصفوف اللي عايز تعدلها بالظبط<br><br>
+                ⚠️ <strong>خطر جداً:</strong> لو نسيت تكتب WHERE، هيعدل كل الصفوف في الجدول! ده غلط قاتل في الامتحان!
+            </div>
+
+            <div class="warning-box">
+                ⚠️ DANGER: Without WHERE clause, ALL rows will be updated!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">UPDATE</span> <span class="table-name">table_name</span><br>
+                <span class="keyword">SET</span> column1 = <span class="value">'new_value1'</span>,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column2 = <span class="value">'new_value2'</span><br>
+                <span class="keyword">WHERE</span> condition;
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>SET Clause:</strong> Specifies which columns to update and their new values</li>
+                    <li><strong>WHERE Clause:</strong> Filters which rows to update - CRITICAL!</li>
+                    <li><strong>Multiple Columns:</strong> Can update several columns in one statement</li>
+                    <li><strong>CASE WHEN:</strong> Can use for conditional updates on different rows</li>
+                    <li><strong>No WHERE = Update ALL:</strong> Missing WHERE updates every row!</li>
+                    <li><strong>Data Types:</strong> Must match column data types (strings in quotes)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309502-88304d5819af4b5f8bc04528f0fdcb7d.jpg?ufileattname=office_processor_2851799853_23_150995211.jpg" alt="UPDATE Syntax and Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What happens if you execute an UPDATE statement without a WHERE clause?</p>
+                    <ul class="options">
+                        <li class="wrong">A) Only the first row is updated</li>
+                        <li class="wrong">B) An error occurs and nothing changes</li>
+                        <li class="correct">C) ALL rows in the table are updated ✓</li>
+                        <li class="wrong">D) The statement is ignored</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن UPDATE بدون WHERE بيعمل update لكل الصفوف في الجدول! ده سلوك خطير جداً.<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> مش هيدي error، ومش هيتجاهل - هيعدل كل حاجة! دايماً تأكد إنك كاتب WHERE!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> You can update multiple columns of a table in a single UPDATE statement.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! تقدر تعدل أكتر من عمود في نفس الأمر الواحد:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">UPDATE Customer SET Addr='Giza', Phone='012345' WHERE SSN=6;</code><br>
+                        بس افصل بينهم بـ comma (,) في جزء SET. ده أسهل وأسرع من عمل UPDATE منفصل لكل عمود!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 5: DELETE Statement -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 5 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">DELETE Statement - Removing Data</h2>
+            
+            <div class="main-idea">
+                The DELETE statement removes rows from a table based on specified conditions using the WHERE clause.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> DELETE هو الأمر اللي بيستخدم عشان يحذف صفوف من الجدول! مهم جداً تفهم الفرق بينه وبين DROP:
+                <br><br>
+                🗑️ <strong>DELETE:</strong> بيمسح البيانات (الصفوف) بس الجدول نفسه فضل موجود<br>
+                💥 <strong>DROP:</strong> بيمسح الجدول بالكامل (الهيكل + البيانات)<br><br>
+                ⚠️ <strong>نقطة خطيرة:</strong> زي UPDATE، لو نسيت WHERE، هيحذف كل البيانات من الجدول! وده مش reversible بسهولة!
+            </div>
+
+            <div class="warning-box">
+                ⚠️ DANGER: Without WHERE clause, ALL rows will be deleted!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">DELETE FROM</span> <span class="table-name">table_name</span><br>
+                <span class="keyword">WHERE</span> condition;
+            </div>
+
+            <div class="info-box">
+                ℹ️ DELETE removes data but keeps table structure intact
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>DELETE FROM:</strong> Specifies which table to delete from</li>
+                    <li><strong>WHERE Clause:</strong> Filters which rows to delete - ESSENTIAL!</li>
+                    <li><strong>Single Record:</strong> Delete one row matching condition</li>
+                    <li><strong>Multiple Records:</strong> Use IN operator or range conditions</li>
+                    <li><strong>Delete All:</strong> Omitting WHERE deletes every row (table stays empty)</li>
+                    <li><strong>Reversible?</strong> Can use ROLLBACK if in transaction, otherwise data is gone!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309908-629369de84dd44d7a7a05455ec6b2aa5.jpg?ufileattname=office_processor_2851799853_26_150995214.jpg" alt="DELETE Syntax and Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What is the difference between DELETE and DROP TABLE statements?</p>
+                    <ul class="options">
+                        <li class="wrong">A) There is no difference</li>
+                        <li class="wrong">B) DROP only deletes specific rows</li>
+                        <li class="correct">C) DELETE removes rows; DROP removes entire table structure ✓</li>
+                        <li class="wrong">D) DELETE is faster than DROP</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> DELETE بيمسح البيانات بس (rows)، والجدول نفسه فضل موجود. DROP TABLE بيمسح الجدول بالكامل - الهيكل والبيانات!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> فيه فرق جوهري بينهم في الامتحان. DELETE = مسح بيانات، DROP = مسح جدول!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> The TRUNCATE statement is faster than DELETE for removing all rows from a table.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! TRUNCATE أسرع بكثير من DELETE لما تحب تمسح كل الصفوف لأن:<br>
+                        ✅ TRUNCATE بيمسح كل حاجة دفعة واحدة (deallocate pages)<br>
+                        ✅ DELETE بيمسح صف صف (row by row logging)<br>
+                        ✅ TRUNCATE مش يسجل كل صف في log<br>
+                        ⚠️ بس انتبه: TRUNCATE مش ممكن ترجعه بـ ROLLBACK في بعض الأنظمة!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 6: SELECT Statement -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 6 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">SELECT Statement - Basic Retrieval</h2>
+            
+            <div class="main-idea">
+                SELECT retrieves data from one or more tables using a structured query with multiple clauses for filtering, grouping, and sorting.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> SELECT هو أهم وأشهر أمر في SQL! ده اللي بتستخدمه عشان تستعلم عن البيانات وتجيبها من قاعدة البيانات. تخيله زي سؤال بتوجهه لقاعدة البيانات وها تجاوبك بالبيانات اللي طلبتها!
+                <br><br>
+                📊 <strong>الصيغة الأساسية:</strong> عايز إيه (SELECT) → منين (FROM) → بشروط إيه (WHERE)<br>
+                ⭐ <strong>نصيحة:</strong> استخدم * عشان تجيب كل الأعمدة، أو سمّي الأعمدة اللي محتاجها بس!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">SELECT</span> [column1, column2, ... | *]<br>
+                <span class="keyword">FROM</span> table_name<br>
+                [<span class="keyword">WHERE</span> condition]<br>
+                [<span class="keyword">GROUP BY</span> column(s)]<br>
+                [<span class="keyword">HAVING</span> condition]<br>
+                [<span class="keyword">ORDER BY</span> column(s) [ASC|DESC]];
+            </div>
+
+            <div class="clauses-grid">
+                <div class="clause-card">
+                    <strong>SELECT</strong>
+                    <span>Columns to retrieve (or *)</span>
+                </div>
+                <div class="clause-card">
+                    <strong>FROM</strong>
+                    <span>Source table(s)</span>
+                </div>
+                <div class="clause-card">
+                    <strong>WHERE</strong>
+                    <span>Row filter conditions</span>
+                </div>
+                <div class="clause-card">
+                    <strong>GROUP BY</strong>
+                    <span>Group rows by column values</span>
+                </div>
+                <div class="clause-card">
+                    <strong>HAVING</strong>
+                    <span>Filter groups after aggregation</span>
+                </div>
+                <div class="clause-card">
+                    <strong>ORDER BY</strong>
+                    <span>Sort results (ASC/DESC)</span>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>*</strong> selects ALL columns from the table</li>
+                    <li><strong>SELECT</strong> clause is mandatory in every query</li>
+                    <li><strong>FROM</strong> specifies data source - also mandatory</li>
+                    <li>Clauses must appear in specific order!</li>
+                    <li><strong>WHERE</strong> filters individual rows before grouping</li>
+                    <li><strong>DISTINCT</strong> keyword removes duplicate rows</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309548-08a460e58bc84ff089349a841c8b0c23.jpg?ufileattname=office_processor_2851799853_29_150995216.jpg" alt="SELECT Statement Clauses and Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> Which clause is used to sort the result set of a SELECT query?</p>
+                    <ul class="options">
+                        <li class="wrong">A) WHERE</li>
+                        <li class="wrong">B) GROUP BY</li>
+                        <li class="correct">C) ORDER BY ✓</li>
+                        <li class="wrong">D) HAVING</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن ORDER BY هو اللي بيرتب النتائج حسب عمود معين (تصاعدي أو تنازلي).<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> WHERE للفترة، GROUP BY للتجميع، HAVING لتصفية المجموعات - مفيهمش بيرتبوا!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> The FROM clause is optional in a SELECT statement.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! FROM clause ضروري جداً في SELECT statement (معدودش استثناءات قليلة). لازم تحدد منين هتجيب البيانات! حتى لو كنت بتعمل حسابات بس على constants، غالباً هتحتاج FROM. الاستثناء الوحيد هو بعض الحالات الخاصة زي SELECT بدون FROM في بعض أنظمة قواعد البيانات، لكن في الأساس FROM mandatory!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 7: Logical Operators AND, OR, NOT -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 7 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">Logical Operators: AND, OR, NOT</h2>
+            
+            <div class="main-idea">
+                Logical operators combine multiple conditions in WHERE/HAVING clauses to create complex filtering logic for data retrieval.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> العوامل المنطقية دي مهمة جداً عشان تقدر تركب أكتر من شرط في نفس الاستعلام! تخيلك بتدور على عميل معين بشرطين أو أكتر:
+                <br><br>
+                🔵 <strong>AND:</strong> لازم الشرطين يتحققوا مع بعض (أضيق نتيجة)<br>
+                🟠 <strong>OR:</strong> يكفي شرط واحد يتحقق (أوسع نتيجة)<br>
+                🔴 <strong>NOT:</strong> عكس الشرط (استبعاد)<br><br>
+                ⚠️ <strong>نصيحة ذهبية:</strong> AND أسبقية أعلى من OR! استخدم parentheses () عشان تحكم في الترتيب!
+            </div>
+
+            <div class="operator-card">
+                <h4>🔵 AND Operator</h4>
+                <p>Returns rows where ALL conditions are TRUE. Used for strict filtering.</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE</span> SSN = 1 <span class="keyword">AND</span> Addr = <span class="value">'Tanta'</span>;
+                </div>
+            </div>
+
+            <div class="operator-card">
+                <h4>🟠 OR Operator</h4>
+                <p>Returns rows where ANY condition is TRUE. Broader results than AND.</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE</span> SSN = 1 <span class="keyword">OR</span> Addr = <span class="value">'Tanta'</span>;
+                </div>
+            </div>
+
+            <div class="operator-card">
+                <h4>🔴 NOT Operator</h4>
+                <p>Returns rows where the condition is FALSE. Excludes matching records.</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE NOT</span> Addr = <span class="value">'Alex'</span>;
+                </div>
+            </div>
+
+            <div class="info-box">
+                ℹ️ IMPORTANT: AND has higher precedence than OR! Use parentheses to control evaluation order.
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270309979-7d5a6217b87a446e9dd3709aff4d0ddf.jpg?ufileattname=office_processor_2851799853_44_150995230.jpg" alt="AND vs OR Operator Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> Which operator returns rows that meet ANY of the specified conditions?</p>
+                    <ul class="options">
+                        <li class="wrong">A) AND</li>
+                        <li class="correct">B) OR ✓</li>
+                        <li class="wrong">C) NOT</li>
+                        <li class="wrong">D) BETWEEN</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: B</strong><br>
+                        ✅ <strong>ليه B صح؟</strong> لأن OR بيرجع الصفوف اللي تحقق أي شرط من الشروط المذكورة. لو شرط واحد بس صح، الصف هيظهر!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> AND محتاج كل الشروط، NOT بيعكس الشرط، BETWEEN بيحدد مدى!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> In SQL, AND operator has higher precedence than OR operator.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! AND له أسبقية أعلى من OR. يعني لو كتبت:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">WHERE A = 1 OR B = 2 AND C = 3</code><br>
+                        هيتفسر زي: <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">WHERE A = 1 OR (B = 2 AND C = 3)</code><br>
+                        عشان تغير الترتيب، استخدم parentheses!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 8: Special Operators IN, BETWEEN, LIKE, NULL -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 8 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">Special Operators: IN, BETWEEN, LIKE, NULL</h2>
+            
+            <div class="main-idea">
+                Special operators provide powerful pattern matching, range checking, and null value handling capabilities in SQL queries.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> دي مجموعة من العوامل الخاصة اللي بتخليك تعمل حاجات متقدمة في الاستعلامات:
+                <br><br>
+                📋 <strong>IN:</strong> بدل ما تكتب OR كتير، بتكتب القيم في قائمة<br>
+                📏 <strong>BETWEEN:</strong> بتحدد مدى (من لحد)<br>
+                🔍 <strong>LIKE:</strong> للبحث بالنمط (pattern matching)<br>
+                ⬜ <strong>NULL:</strong> للتعامل مع القيم الفارغة<br><br>
+                كل واحد فيهم له استخداماته المخصصة ومهم جداً في الامتحان!
+            </div>
+
+            <div class="operator-card">
+                <h4>📋 IN Operator</h4>
+                <p>Checks if a value exists in a list of values (shorthand for multiple ORs)</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE</span> Addr <span class="keyword">IN</span> (<span class="value">'Alex'</span>, <span class="value">'Cairo'</span>, <span class="value">'Tanta'</span>);
+                </div>
+            </div>
+
+            <div class="operator-card">
+                <h4>📏 BETWEEN Operator</h4>
+                <p>Selects values within an inclusive range (includes both endpoints)</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE</span> SSN <span class="keyword">BETWEEN</span> 1 <span class="keyword">AND</span> 4;
+                </div>
+            </div>
+
+            <div class="operator-card">
+                <h4>🔍 LIKE Operator - Wildcards</h4>
+                <p><strong>%</strong> = Multiple characters | <strong>_</strong> = Single character</p>
+                <div class="syntax-box">
+                    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                    <span class="keyword">WHERE</span> Name <span class="keyword">LIKE</span> <span class="value">'A%'</span>;
+                </div>
+            </div>
+
+            <div class="warning-box">
+                ⚠️ CRITICAL: Cannot use = or <> with NULL! Must use IS NULL / IS NOT NULL operators instead.
+            </div>
+
+            <div class="syntax-box">
+                <span style="color:#6a9955;">-- Correct way to check for NULL</span><br>
+                <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> Customer<br>
+                <span class="keyword">WHERE</span> Phone <span class="keyword">IS NULL</span>;
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270310455-8c9bffecc66647be9c736f2904b67190.jpg?ufileattname=office_processor_2851799853_54_150995258.jpg" alt="IN Operator Syntax and LIKE Patterns">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> Which wildcard character represents exactly ONE single character in the LIKE operator?</p>
+                    <ul class="options">
+                        <li class="wrong">A) % (percent sign)</li>
+                        <li class="correct">B) _ (underscore) ✓</li>
+                        <li class="wrong">C) * (asterisk)</li>
+                        <li class="wrong">D) ? (question mark)</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: B</strong><br>
+                        ✅ <strong>ليه B صح؟</strong> لأن underscore (_) بيمثل character واحد بس بالظبط!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> % بيمثل صفر أو أكتر، * و? مش مستخدمين في SQL LIKE operator!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> The expression `WHERE column = NULL` will correctly find all rows where that column contains NULL.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! ده من أكثر الأخطاء شيوعاً في SQL:<br>
+                        ❌ <code style="background:#f0f0f0;padding:3px 6px;border-radius:3px;">WHERE column = NULL</code> → مش هيرجع حاجة!<br>
+                        ✅ <code style="background:#f0f0f0;padding:3px 6px;border-radius:3px;">WHERE column IS NULL</code> → الصح!<br>
+                        لأن NULL مش يساوي أي حاجة (حتى نفسه!)، فلازم تستخدم IS NULL أو IS NOT NULL!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 9: ORDER BY Clause -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 9 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">ORDER BY Clause - Sorting Results</h2>
+            
+            <div class="main-idea">
+                ORDER BY sorts query results by specified column(s) in ascending (ASC) or descending (DESC) order.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> ORDER BY هو اللي بيخليك ترتب النتائج زي ما إنت عايز! تخيلك جبت قائمة العملاء، وعايز ترتبهم حسب الاسم أو حسب الرقم القومي أو حسب المدينة:
+                <br><br>
+                ⬆️ <strong>ASC (Ascending):</strong> من الأصغر للأكبر (A-Z, 0-9) - ده الافتراضي!<br>
+                ⬇️ <strong>DESC (Descending):</strong> من الأكبر للأصفر (Z-A, 9-0)<br>
+                📊 <strong>Multi-column Sorting:</strong> تقدر ترتب بأكتر من عمود، والعمود التاني بيفك التعادل!<br><br>
+                مهم جداً في التقارير وعرض البيانات بشكل منظم!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">SELECT</span> column1, column2, ...<br>
+                <span class="keyword">FROM</span> table_name<br>
+                [<span class="keyword">WHERE</span> condition]<br>
+                <span class="keyword">ORDER BY</span> column1 [ASC | DESC], column2 [ASC | DESC];
+            </div>
+
+            <div class="info-box">
+                ℹ️ Default sort order is ASC (ascending). You can omit ASC but must specify DESC for descending order.
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>Always Last:</strong> ORDER BY is typically the final clause in a SELECT statement</li>
+                    <li><strong>Default ASC:</strong> If no direction specified, ascending is assumed</li>
+                    <li><strong>Multiple Columns:</strong> Can sort by several columns with different directions</li>
+                    <li><strong>Tie-Breaking:</strong> Secondary sorts resolve equal values in primary sort</li>
+                    <li><strong>NULL Handling:</strong> NULL values are typically sorted last (implementation dependent)</li>
+                    <li><strong>Performance:</strong> Large result sets may benefit from proper indexing on sort columns</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270310300-e76b3eca4b604c478d98271fa367afb1.jpg?ufileattname=office_processor_2851799853_47_150995251.jpg" alt="ORDER BY Syntax and Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What is the default sorting order when using ORDER BY without specifying ASC or DESC?</p>
+                    <ul class="options">
+                        <li class="correct">A) Ascending (ASC) ✓</li>
+                        <li class="wrong">B) Descending (DESC)</li>
+                        <li class="wrong">C) Random order</li>
+                        <li class="wrong">D) No sorting occurs</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: A</strong><br>
+                        ✅ <strong>ليه A صح؟</strong> لأن الافتراضي في SQL هو Ascending (تصاعدي). لو كتبت ORDER BY Name من غير ما تحدد اتجاه، هيترتب تصاعدي تلقائياً!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> DESC لازم تكتبه صراحة، ومش فيه random أو بدون sorting!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> You can sort results by multiple columns using ORDER BY, and each column can have its own sort direction.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! تقدر تكتب ORDER BY بأكتر من عمود، كل واحد فيهم باتجاهه الخاص:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">ORDER BY Name ASC, Salary DESC, HireDate ASC</code><br>
+                        ✓ الأولوية للعمود الأول<br>
+                        ✓ لو فيه تعادل في العمود الأول، العمول التاني بيفكه<br>
+                        ✓ كل عمود ممكن يكون ASC أو DESC مستقل!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 10: Aggregate Functions -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 10 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">Aggregate Functions: COUNT, SUM, AVG, MIN, MAX</h2>
+            
+            <div class="main-idea">
+                Aggregate functions perform calculations on multiple values from a column and return a single summarized value.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> Aggregate Functions (دوال التجميع) هي دوال مهمة جداً بتعمل حسابات على مجموعة من القيم وترجع قيمة واحدة! مثلاً:
+                <br><br>
+                🔢 <strong>COUNT:</strong> عدد الصفوف أو القيم<br>
+                ➕ <strong>SUM:</strong> مجموع الأرقام<br>
+                📊 <strong>AVG:</strong> المتوسط الحسابي<br>
+                ⬇️ <strong>MIN:</strong> أصغر قيمة<br>
+                ⬆️ <strong>MAX:</strong> أكبر قيمة<br><br>
+                غالباً بتستخدمهم مع GROUP BY عشان تحسب إحصائيات لكل مجموعة!
+            </div>
+
+            <div class="function-grid">
+                <div class="function-card">
+                    <h4>🔢 COUNT()</h4>
+                    <p>Counts rows or values in a column</p>
+                    <div class="syntax-box" style="margin:8px 0;">
+                        <span class="function">COUNT</span>(*)<br>
+                        <span class="function">COUNT</span>(column)<br>
+                        <span class="function">COUNT</span>(<span class="keyword">DISTINCT</span> col)
+                    </div>
+                </div>
+
+                <div class="function-card">
+                    <h4>➕ SUM()</h4>
+                    <p>Calculates total of numeric values</p>
+                    <div class="syntax-box" style="margin:8px 0;">
+                        <span class="function">SUM</span>(Salary)<br>
+                        <span class="function">SUM</span>(Price * Quantity)
+                    </div>
+                </div>
+
+                <div class="function-card">
+                    <h4>📊 AVG()</h4>
+                    <p>Calculates average of numeric values</p>
+                    <div class="syntax-box" style="margin:8px 0;">
+                        <span class="function">AVG</span>(Score)<br>
+                        <span class="function">AVG</span>(Age)
+                    </div>
+                </div>
+
+                <div class="function-card">
+                    <h4>⬇️ MIN() / ⬆️ MAX()</h4>
+                    <p>Finds smallest/largest value</p>
+                    <div class="syntax-box" style="margin:8px 0;">
+                        <span class="function">MIN</span>(Price)<br>
+                        <span class="function">MAX</span>(OrderDate)
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                💡 COUNT(*) counts ALL rows including NULLs. COUNT(column) excludes NULL values.
+            </div>
+
+            <div class="warning-box">
+                ⚠️ Aggregate functions cannot be used in WHERE clause! Use HAVING clause instead when filtering aggregated results.
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270310613-debd704693ad4c0aaaa52f62972b77d9.jpg?ufileattname=office_processor_2851799853_64_150995267.jpg" alt="Aggregate Functions List and Examples">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What is the difference between COUNT(*) and COUNT(column_name)?</p>
+                    <ul class="options">
+                        <li class="wrong">A) No difference, they work identically</li>
+                        <li class="wrong">B) COUNT(*) is faster than COUNT(column)</li>
+                        <li class="correct">C) COUNT(*) includes NULLs, COUNT(column) excludes NULLs ✓</li>
+                        <li class="wrong">D) COUNT(*) only works with primary keys</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن COUNT(*) بيسح كل الصفوف حتى لو فيها NULL، لكن COUNT(column_name) بيرفض الـ NULL values ويحسب بس القيم الغير فارغة!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> فيه فرق واضح بينهم في التعامل مع NULL values!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> You can use aggregate functions like SUM() or AVG() directly in the WHERE clause to filter data.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! Aggregate Functions مش ممكن تستخدمها في WHERE clause!<br>
+                        ❌ <code style="background:#f0f0f0;padding:3px 6px;border-radius:3px;">WHERE SUM(Salary) > 50000</code> → ERROR!<br>
+                        ✅ <code style="background:#f0f0f0;padding:3px 6px;border-radius:3px;">HAVING SUM(Salary) > 50000</code> → Correct!<br>
+                        WHERE بتشتغل على صف فردية قبل التجميع، HAVING بتشتغل على المجموعات بعد التجميع!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 11: GROUP BY Clause -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 11 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">GROUP BY Clause - Data Categorization</h2>
+            
+            <div class="main-idea">
+                GROUP BY groups rows with identical column values into summary rows, typically used with aggregate functions to calculate statistics per group.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> GROUP BY هو أمر مهم جداً عشان تقسم البيانات لمجموعات وتعمل إحصائيات على كل مجموعة! تخيلك عندك جدول العملاء وعايز تعرف:
+                <br><br>
+                📊 عدد العملاء في كل مدينة<br>
+                💰 متوسط الراتب في كل قسم<br>
+                📦 إجمالي المبيعات لكل منتج<br><br>
+                بدل ما تجيب كل الصفوف، GROUP BY بيجمع اللي متشابهين في مجموعة واحدة ويحسبلك الإحصائيات!
+            </div>
+
+            <div class="syntax-box">
+                <span class="keyword">SELECT</span> column_name(s), aggregate_function(column)<br>
+                <span class="keyword">FROM</span> table_name<br>
+                [<span class="keyword">WHERE</span> condition]<br>
+                <span class="keyword">GROUP BY</span> column_name(s)<br>
+                [<span class="keyword">HAVING</span> group_condition];
+            </div>
+
+            <div class="syntax-box">
+                <span style="color:#6a9955;">-- Count customers in each city</span><br>
+                <span class="keyword">SELECT</span> Addr, <span class="function">COUNT</span>(*) AS Total_Customers<br>
+                <span class="keyword">FROM</span> Customer<br>
+                <span class="keyword">GROUP BY</span> Addr;<br><br>
+                <span style="color:#6a9955;">-- Average salary by department</span><br>
+                <span class="keyword">SELECT</span> Dept_ID, <span class="function">AVG</span>(Salary) AS Avg_Salary<br>
+                <span class="keyword">FROM</span> Employee<br>
+                <span class="keyword">GROUP BY</span> Dept_ID;
+            </div>
+
+            <div class="warning-box">
+                ⚠️ CRITICAL RULE: Non-aggregated columns in SELECT must appear in GROUP BY clause!
+            </div>
+
+            <div class="key-points">
+                <h3>📌 Key Points:</h3>
+                <ul>
+                    <li><strong>Pairs with Aggregates:</strong> Almost always used with COUNT, SUM, AVG, MIN, MAX</li>
+                    <li><strong>Single Value Per Group:</strong> Returns one row per unique group value</li>
+                    <li><strong>SELECT Rule:</strong> Non-aggregate columns MUST be in GROUP BY</li>
+                    <li><strong>WHERE vs HAVING:</strong> WHERE filters before grouping; HAVING filters after</li>
+                    <li><strong>Multiple Columns:</strong> Can group by multiple columns for nested grouping</li>
+                    <li><strong>NULL Groups:</strong> NULL values are grouped together as their own group</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270310712-3e7d99ab8b214cbb8a129ab185a6d2ae.jpg?ufileattname=office_processor_2851799853_70_150995273.jpg" alt="GROUP BY Explanation and Example">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> What happens if you include a non-aggregated column in SELECT that is NOT in the GROUP BY clause?</p>
+                    <ul class="options">
+                        <li class="wrong">A) The query returns all rows without grouping</li>
+                        <li class="wrong">B) The column is automatically added to GROUP BY</li>
+                        <li class="correct">C) An error occurs ✓</li>
+                        <li class="wrong">D) Random values are selected for that column</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن قاعدة SQL صارمة: أي عمود مجمع (non-aggregate) لازم يكون في GROUP BY! لو كتبت SELECT Name, COUNT(*) FROM Customer GROUP BY Addr → ERROR لأن Name مش في GROUP BY!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> مش هيشتغل ولا هيزود تلقائي - هيديك error واضح!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> GROUP BY can be used without any aggregate function in the SELECT statement.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! ممكن تستخدم GROUP BY من غير aggregate functions:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">SELECT DISTINCT Addr FROM Customer</code><br>
+                        is equivalent to:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;">SELECT Addr FROM Customer GROUP BY Addr</code><br>
+                        بس في الحالة دي، GROUP BY بتعمل زي DISTINCT - بترجع القيم الفريدة بس! غالباً بتستخدمها مع aggregates عشان تستفيد أكتر!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 12: HAVING Clause -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 12 / 13</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">HAVING Clause - Filtering Groups</h2>
+            
+            <div class="main-idea">
+                HAVING filters groups created by GROUP BY clause, allowing conditions on aggregated results that WHERE cannot handle.
+            </div>
+
+            <div class="explanation">
+                <strong>الشرح بالعربي:</strong> HAVING زي WHERE بس للمجموعات! تخيلك عملت GROUP BY وجمعت البيانات، وعايز ترشح المجموعات نفسها مش الصفوف الفردية:
+                <br><br>
+                📊 <strong>WHERE:</strong> بيرشح الصفوف قبل التجميع (فردية)<br>
+                🔍 <strong>HAVING:</strong> بيرشح المجموعات بعد التجميع (مجمعة)<br><br>
+                مثال عملي: عايز تعرف المدن اللي فيها أكتر من 2 عميل → لازم تستخدم HAVING لأن الشرط على نتيجة COUNT()!
+            </div>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>WHERE Clause</th>
+                    <th>HAVING Clause</th>
+                </tr>
+                <tr>
+                    <td><strong>Timing</strong></td>
+                    <td>Before grouping</td>
+                    <td>After grouping</td>
+                </tr>
+                <tr>
+                    <td><strong>Filters</strong></td>
+                    <td>Individual rows</td>
+                    <td>Group results</td>
+                </tr>
+                <tr>
+                    <td><strong>Aggregates?</strong></td>
+                    <td>❌ Cannot use</td>
+                    <td>✅ Can use</td>
+                </tr>
+                <tr>
+                    <td><strong>Position</strong></td>
+                    <td>Before GROUP BY</td>
+                    <td>After GROUP BY</td>
+                </tr>
+                <tr>
+                    <td><strong>Example</strong></td>
+                    <td>Salary > 50000</td>
+                    <td>COUNT(*) > 2</td>
+                </tr>
+            </table>
+
+            <div class="syntax-box">
+                <span class="keyword">SELECT</span> column(s), aggregate_function(column)<br>
+                <span class="keyword">FROM</span> table<br>
+                [<span class="keyword">WHERE</span> row_condition]<br>
+                <span class="keyword">GROUP BY</span> column(s)<br>
+                <span class="keyword">HAVING</span> group_condition;
+            </div>
+
+            <div class="info-box">
+                💡 Execution Order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="diagram-container">
+                <img src="https://bigmodel-us3-prod-agent.cn-wlcb.ufileos.com/1776270310894-02d0c776acb040a2a8b0110ddd2508d6.jpg?ufileattname=office_processor_2851799853_75_150995278.jpg" alt="HAVING Clause Explanation and Example">
+            </div>
+
+            <div class="exam-section">
+                <h3 class="exam-title">Exam Focus Section</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> When would you use HAVING instead of WHERE in a SQL query?</p>
+                    <ul class="options">
+                        <li class="wrong">A) When filtering individual rows before grouping</li>
+                        <li class="wrong">B) When sorting the final results</li>
+                        <li class="correct">C) When filtering groups based on aggregate function results ✓</li>
+                        <li class="wrong">D) When joining multiple tables</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن HAVING هو الوحيد اللي يقدر يستخدم aggregate functions في الشروط! WHERE مش بيقبل COUNT(), SUM(), AVG() إلخ.<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> A ده دور WHERE، B ده دور ORDER BY، D ده JOINs!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> You can use both WHERE and HAVING clauses in the same query.</p>
+                    <p class="tf-answer">Answer: TRUE ✓</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبوة صح! تقدر تستخدمهم مع بعض في نفس الاستعلام:<br>
+                        <code style="background:#f0f0f0;padding:4px 8px;border-radius:4px;display:block;margin:8px 0;">
+                            SELECT Dept, COUNT(*)<br>
+                            FROM Employee<br>
+                            WHERE Salary > 30000  ← filters rows first<br>
+                            GROUP BY Dept<br>
+                            HAVING COUNT(*) > 5     ← then filters groups
+                        </code><br>
+                        WHERE بيرشح الصفوف الأولية، وبعدين GROUP BY بجمعهم، وبعدين HAVING بيرشح المجموعات النهائية!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SLIDE 13: Comprehensive Practice & Exam Review -->
+<!-- ============================================ -->
+<div class="slide-container">
+    <div class="header">
+        <h1 class="main-title">Structured Query Language (SQL) - Complete Guide</h1>
+        <p class="slide-number">Slide 13 / 13 - Final Review</p>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="text-content">
+            <h2 class="slide-title">📚 Comprehensive Practice & Exam Review</h2>
+            
+            <div class="main-idea">
+                <strong>Key Points to Remember:</strong> Master the four SQL sublanguages, understand execution order, and always use WHERE with DML operations!
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <h4>🔧 DML</h4>
+                    <p><strong>Data Manipulation</strong><br>INSERT, UPDATE, DELETE, SELECT<br>⚠️ Always use WHERE!</p>
+                </div>
+
+                <div class="category-card ddl">
+                    <h4>🏗️ DDL</h4>
+                    <p><strong>Data Definition</strong><br>CREATE, ALTER, DROP, TRUNCATE<br>✅ Auto-committed!</p>
+                </div>
+
+                <div class="category-card dcl">
+                    <h4>🔐 DCL</h4>
+                    <p><strong>Data Control</strong><br>GRANT, REVOKE<br>👥 Manages permissions</p>
+                </div>
+
+                <div class="category-card tcl">
+                    <h4>💾 TCL</h4>
+                    <p><strong>Transaction Control</strong><br>COMMIT, ROLLBACK, SAVEPOINT<br>🔄 Controls transactions</p>
+                </div>
+            </div>
+
+            <div class="execution-order">
+                <h4>🔄 SELECT Statement Execution Order</h4>
+                <div class="order-flow">
+                    <span class="order-step">FROM</span>
+                    <span class="order-arrow">→</span>
+                    <span class="order-step">WHERE</span>
+                    <span class="order-arrow">→</span>
+                    <span class="order-step">GROUP BY</span>
+                    <span class="order-arrow">→</span>
+                    <span class="order-step">HAVING</span>
+                    <span class="order-arrow">→</span>
+                    <span class="order-step">SELECT</span>
+                    <span class="order-arrow">→</span>
+                    <span class="order-step">ORDER BY</span>
+                </div>
+            </div>
+
+            <div class="warning-grid">
+                <div class="warning-item">⚠️ Never forget WHERE clause with UPDATE or DELETE!</div>
+                <div class="warning-item">⚠️ Use IS NULL / IS NOT NULL for NULL comparisons!</div>
+                <div class="warning-item">⚠️ Non-aggregated columns in SELECT must be in GROUP BY!</div>
+                <div class="warning-item">⚠️ HAVING filters groups; WHERE filters individual rows!</div>
+                <div class="warning-item">⚠️ AND has higher precedence than OR - use parentheses!</div>
+            </div>
+
+            <div class="summary-box">
+                <h4>🎓 Exam Success Checklist</h4>
+                <ul>
+                    <li>Know all DML commands syntax (INSERT, UPDATE, DELETE)</li>
+                    <li>Understand SELECT with WHERE, GROUP BY, HAVING, ORDER BY</li>
+                    <li>Master logical operators (AND, OR, NOT)</li>
+                    <li>Remember special operators (IN, BETWEEN, LIKE, NULL)</li>
+                    <li>Know aggregate functions (COUNT, SUM, AVG, MIN, MAX)</li>
+                    <li>Distinguish between WHERE vs HAVING clearly</li>
+                    <li>Practice writing complex queries with multiple clauses</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <div class="exam-section">
+                <h3 class="exam-title">Final Exam Practice Questions</h3>
+                
+                <div class="mcq-section">
+                    <h4>A) Multiple Choice Question:</h4>
+                    <p class="question"><strong>Q:</strong> Which SQL command is auto-committed and cannot be rolled back?</p>
+                    <ul class="options">
+                        <li class="wrong">A) INSERT</li>
+                        <li class="wrong">B) UPDATE</li>
+                        <li class="correct">C) CREATE TABLE ✓</li>
+                        <li class="wrong">D) DELETE</li>
+                    </ul>
+                    <div class="answer-explanation">
+                        <strong>الإجابة الصحيحة: C</strong><br>
+                        ✅ <strong>ليه C صح؟</strong> لأن CREATE TABLE من أوامر DDL، وكل أوامر DDL auto-committed - مش ممكن ترجعها بـ ROLLBACK!<br>
+                        ❌ <strong>ليه الباقي غلط؟</strong> INSERT وUPDATE وDELETE كلهم من DML وممكن عمل ROLLBACK لهم لو في transaction!
+                    </div>
+                </div>
+
+                <div class="tf-section">
+                    <h4>B) True / False:</h4>
+                    <p class="question"><strong>Statement:</strong> The ORDER BY clause is executed before the SELECT clause in SQL query processing.</p>
+                    <p class="tf-answer">Answer: FALSE ✗</p>
+                    <div class="answer-explanation">
+                        <strong>الشرح:</strong> العبارة غلط! الترتيب الصحيح للتنفيذ:<br><br>
+                        FROM → WHERE → GROUP BY → HAVING → <strong style="color:#28a745;">SELECT</strong> → <strong style="color:#dc3545;">ORDER BY</strong><br><br>
+                        ORDER BY هو آخر حاجة بتتنفذ! SELECT بيحدد الأعمدة اللي هتظهر، وبعدين ORDER BY بيرتب النتائج النهائية!
+                    </div>
+                </div>
+
+                <div class="mcq-section" style="border-left-color: #9b59b6;">
+                    <h4 style="color: #9b59b6;">C) Bonus Challenge Question:</h4>
+                    <p class="question"><strong>Q:</strong> Write a query to find cities that have more than 2 customers AND average customer age above 25.</p>
+                    <div class="answer-explanation" style="background: #f3e5f5; direction: ltr; text-align: left; margin-top: 12px;">
+                        <strong>Solution:</strong><br><br>
+                        <code style="background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;display:block;font-family:'Roboto Mono',monospace;font-size:0.88em;">
+                            SELECT Addr,<br>
+                            &nbsp;&nbsp;COUNT(*) AS Customer_Count,<br>
+                            &nbsp;&nbsp;AVG(Age) AS Avg_Age<br>
+                            FROM Customer<br>
+                            GROUP BY Addr<br>
+                            HAVING COUNT(*) > 2 AND AVG(Age) > 25;<br>
+                            ORDER BY Customer_Count DESC;
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                <h3 style="font-size: 1.8em; margin-bottom: 10px;">🎉 Good Luck on Your Exam!</h3>
+                <p style="font-size: 1.1em;">Review these slides, practice queries, and you'll succeed! 💪</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
